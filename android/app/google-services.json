@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "843184276809",
+    "project_id": "bitfinder-main",
+    "storage_bucket": "bitfinder-main.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:843184276809:android:09dc2815d01169d0b38698",
+        "android_client_info": {
+          "package_name": "br.net.mantovani.bitfinder"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBPR1GteeiBEW9xnwblGguDUnq76YoH468"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
