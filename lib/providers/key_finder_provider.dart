@@ -413,9 +413,6 @@ class KeyFinderProvider extends ChangeNotifier with WidgetsBindingObserver {
 
   Future<void> _activateBackgroundSearch() async {
     await _initialization;
-    if (!_config.isRunning && canStartSearch) {
-      await startSearch();
-    }
     if (_config.isRunning) {
       await WakelockPlus.enable();
       await BackgroundSearchService.start();
