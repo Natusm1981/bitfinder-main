@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
@@ -17,6 +18,7 @@ import 'providers/workload_provider.dart';
 import 'screens/key_finder_screen.dart';
 import 'screens/about_screen.dart';
 import 'services/app_open_ad_service.dart';
+import 'services/iron_source_ad_service.dart';
 import 'services/pool_client_service.dart';
 import 'services/pool_server_service.dart';
 import 'l10n/app_localizations.dart';
@@ -28,6 +30,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp();
   await MobileAds.instance.initialize();
+  await IronSourceAdService.instance.initialize();
 
   // Inicializar crypto nativo (agora é async)
   await FastCrypto.initialize();
@@ -75,9 +78,16 @@ class _BitFinderAppState extends State<BitFinderApp>
     }
   }
 
-  Future<void> _showInitialAd() async {
+  Future<void> _showInitialAd({required bool isFirstLaunch}) async {
     if (_initialAdRequested) return;
     _initialAdRequested = true;
+    if (kDebugMode && isFirstLaunch) {
+      await IronSourceAdService.instance.showDevelopmentStartupRewarded();
+      return;
+    }
+
+    if (kDebugMode) return;
+
     await _appOpenAdService.showIfEligible();
   }
 
@@ -142,7 +152,7 @@ class _BitFinderAppState extends State<BitFinderApp>
 }
 
 class InitialScreen extends StatefulWidget {
-  final Future<void> Function() onReady;
+  final Future<void> Function({required bool isFirstLaunch}) onReady;
 
   const InitialScreen({super.key, required this.onReady});
 
@@ -160,7 +170,7 @@ class _InitialScreenState extends State<InitialScreen> {
   Future<void> _checkFirstLaunch() async {
     final prefs = await SharedPreferences.getInstance();
     final isFirstLaunch = prefs.getBool('first_launch') ?? true;
-    await widget.onReady();
+    await widget.onReady(isFirstLaunch: isFirstLaunch);
     if (!mounted) return;
 
     if (isFirstLaunch) {
