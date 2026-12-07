@@ -41,7 +41,7 @@ class _KeyFinderScreenState extends State<KeyFinderScreen> {
   WalletChallenge? _selectedChallenge;
   String? _lastSyncedConfig;
   int _selectedNavigationIndex = 0;
-  final BannerAdWidget _bannerAd = const BannerAdWidget();
+  final AdMobBannerAdWidget _bannerAd = const AdMobBannerAdWidget();
 
   @override
   void initState() {
